@@ -8,4 +8,4 @@ resources:
 images:
   - name: najemniski-sos
     newName: rg.fr-par.scw.cloud/djnd/najemniski-sos
-    newTag: '9da0b1f3232249a48c10fed968bb7e28c153a99e'
+    newTag: '95a69fd4bb6addf55e409218419390a9f2a38011'
