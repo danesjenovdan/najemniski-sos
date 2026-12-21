@@ -380,6 +380,21 @@ class StoryFormPage(Page):
         return context
 
     def serve(self, request):
+        # Začasno izklopljena oddaja najemniških zgodb: vse redirecta
+        # na root. Ko želimo formo vklopiti je treba pobrisati to
+        # funkcijo in preimenovati _serve_original v serve (tri
+        # vrstice nižje).
+        #
+        # Ne pozabi na `PROJECT_ROOT/stanovanja/home/templates/home/blocks/stories_list_section.html`
+        # kjer je trenutno zakomentiran gumb, ki pelje tja.
+        # Treba ga je odkomentirati.
+        # Poleg tega je treba v adminu na root page-u dodati gumb, ki je
+        # bil umaknjen bod "v najemniških težavah nismo sami". Bil je
+        # "Z obrobo in ozadjem", "Gumb s puščico TRUE", besedilo: "Deli svojo izkušnjo"
+        # stran: "Deli svojo izkušnjo". Pred gumbom "Spoznaj izkušnje drugih".
+        return HttpResponseRedirect("/")
+
+    def _serve_original(self, request):
         if request.method == "GET":
             return TemplateResponse(
                 request, self.get_template(request), self.get_context(request)
