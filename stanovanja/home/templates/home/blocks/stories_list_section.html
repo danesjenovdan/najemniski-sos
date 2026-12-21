@@ -27,6 +27,7 @@
                 {% endif %}
             </div>
             {% endfor %}
+            {% comment "Začasno izklopljena forma za oddajanje najemniških zgodb. (Glej `PROJECT_ROOT/stanovanja/home/models/pages.py`.)" %}
             <div class="share-and-care mt-2 mb-5">
                 <div class="box right-box position-relative mx-0">
                     <div class="border-box"></div>
@@ -36,6 +37,7 @@
                     </a>
                 </div>
             </div>
+            {% endcomment %}
             {% for story in rental_stories|slice:"3:" %}
             <div class="list-element {% if not story.hide_location %}is-clickable{% endif %}" {% if not story.hide_location %} onclick="openStoryOnMap({{ story.id }})" {% endif %}>
                 <div class="story-description">
