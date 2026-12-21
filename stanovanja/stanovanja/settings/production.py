@@ -20,6 +20,10 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "thisshouldbesecret")
 # ALLOWED_HOSTS = ['pravna-mreza.si', 'www.pravna-mreza.si']
 ALLOWED_HOSTS = ["*"]
 
+# fix for csrf errors at login
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+CSRF_TRUSTED_ORIGINS = ["https://najemniski-sos.si", "https://www.najemniski-sos.si"]
+
 # TODO-S3: remove these variables
 STATIC_ROOT = os.getenv("DJANGO_STATIC_ROOT", "/static/")
 STATIC_URL = os.getenv("DJANGO_STATIC_URL_BASE", "/static/")
